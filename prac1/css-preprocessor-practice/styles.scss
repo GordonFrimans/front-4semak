@@ -1,0 +1,74 @@
+// Переменные (минимум 2)
+$primary-color: #2563eb;
+$background-color: #f8fafc;
+$border-radius: 12px;
+$spacing: 16px;
+@use "sass:color";
+
+// Миксин для кнопки (минимум 1)
+@mixin button-style($bg-color) {
+    padding: 12px 24px;
+    background: $bg-color;
+    color: white;
+    border: none;
+    border-radius: $border-radius;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background: color.adjust($bg-color, $lightness: -10%);
+        transform: translateY(-2px);
+    }
+}
+
+// Вложенная структура селекторов
+body {
+    font-family: Arial, sans-serif;
+    background: $background-color;
+    padding: 40px;
+}
+
+.product-card {
+    max-width: 350px;
+    padding: $spacing;
+    background: white;
+    border-radius: $border-radius;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    &__image {
+        width: 100%;
+        border-radius: $border-radius;
+        margin-bottom: $spacing;
+    }
+
+    &__title {
+        font-size: 24px;
+        color: #1e293b;
+        margin: 0 0 12px 0;
+    }
+
+    &__description {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: $spacing;
+    }
+
+    &__price {
+        font-size: 28px;
+        font-weight: bold;
+        color: $primary-color;
+        margin-bottom: $spacing;
+    }
+
+    // Модификатор для featured товара
+    &--featured {
+        border: 2px solid $primary-color;
+    }
+}
+
+.btn {
+    @include button-style($primary-color);
+    width: 100%;
+}
